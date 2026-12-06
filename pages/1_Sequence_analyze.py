@@ -27,7 +27,7 @@ with st.form(key="my_form"):
             data = dna_sequence.nucleotides_table()
 
             st.header("Nucleotide's information")
-            st.write(data)
+            st.dataframe(data)
             st.subheader("Size of the sequence")
             st.write(str(len(dna_sequence.sequence)))
             st.subheader("Reverse sequence:")
