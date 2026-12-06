@@ -1,4 +1,5 @@
 import re as re
+import pandas as pd
 
 class Sequence:
     """This is the class that will storage the raw sequence"""
@@ -62,6 +63,18 @@ class Sequence:
         return self.how_many_C() + self.how_many_G()
 
     # Percentages:
+    def precentage_A(self):
+        return self.how_many_A() / len(self.sequence) * 100
+
+    def precentage_T(self):
+            return self.how_many_T() / len(self.sequence) * 100
+
+    def precentage_C(self):
+            return self.how_many_C() / len(self.sequence) * 100
+
+    def precentage_G(self):
+            return self.how_many_G() / len(self.sequence) * 100
+    
     def percentage_purines(self):
         return self.how_many_purines() / len(self.sequence) * 100
 
@@ -101,3 +114,18 @@ class Sequence:
                           self.how_many_C(), self.percentage_purines(),
                           self.percentage_pirimidines(), self.complementary_string()]
         return full_data_list
+
+    def nucleotides_table(self):
+        indexes = ["A", "T", "G", "C"]
+        list_amount = [self.how_many_A(), self.how_many_T(), self.how_many_G(), self.how_many_C()]
+        list_percentages = [self.precentage_A(), self.precentage_T(), self.precentage_G(), self.precentage_C()]
+        i = 0
+        for percentage in list_percentages:
+            percentage = round(percentage, 2)
+            i += 1
+        nucleotide_data = {
+            "amount": list_amount,
+            "percentage": list_percentages
+        }
+
+        return pd.DataFrame(nucleotide_data, index=indexes)

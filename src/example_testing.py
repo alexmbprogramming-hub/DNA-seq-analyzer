@@ -34,3 +34,5 @@ st.dataframe(df)
 st.write("The complementary sequence is the next one:")
 st.write(sequence.complementary_string())
 st.markdown("**A little reminder:** when a sequence has the complementary if this sequence goes 5' to 3' the other sequence goes 3' to 5' so when we get the complementary one we have to take into account that it is in the oposite direction")
+
+st.title("Jolma vamos a probar")
