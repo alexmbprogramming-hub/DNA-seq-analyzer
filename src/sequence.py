@@ -3,9 +3,6 @@ import pandas as pd
 
 class Sequence:
     """This is the class that will storage the raw sequence"""
-    
-    name = "" # This variable will storage the name of the sequence
-    sequence = "" # The raw sequence
 
     # The constructor of the sequence:
     def __init__(self, name, sequence):

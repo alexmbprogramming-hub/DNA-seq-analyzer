@@ -22,4 +22,3 @@ class AminoacidSequence():
             else:
                 self.name = name
                 self.sequence = sequence
-            
