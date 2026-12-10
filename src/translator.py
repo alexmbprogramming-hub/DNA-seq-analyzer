@@ -7,22 +7,24 @@ from .aminoacids_sequence import AminoacidSequence
 
 class Translator:
 
-    codon_protein = np.array([['UU[AC]', 'UU[AG]', 'U**', 'UA[UC]', 'UA[AG]', 'UG[UC]', 'UGA', 'UGG',
-                               'CU*', 'CC*', 'CA[UC]', 'CA[GA]', 'CG*', 'AU[ACU]',
-                               'AUG', 'AC*', 'AA[CU]', 'AA[GA]', 'AG[CU]', 'AG[AG]', 'GU*', 'GC*',
-                               'GA[CU]', 'GA[AG]', 'GG*'],
+    codon_protein = np.array([['UU[UC]', 'UU[AG]', 'UC.', 'UA[UC]', 'UA[AG]', 'UG[UC]', 'UGA', 'UGG',
+                               'CU.', 'CC.', 'CA[UC]', 'CA[GA]', 'CG.', 'AU[ACU]',
+                               'AUG', 'AC.', 'AA[CU]', 'AA[GA]', 'AG[CU]', 'AG[AG]', 'GU.', 'GC.',
+                               'GA[CU]', 'GA[AG]', 'GG.'],
                               ['F', 'L', 'S', 'Y', '*', 'C', '*', 'W', 'L', 'P', 'H', 'Q', 'R',
                                'I', 'M', 'T', 'N', 'K', 'S', 'R', 'V', 'A', 'D', 'E', 'G']])
 
 
     def __init__(self):
         pass
-
-    def translate_dna_to_aminoacids(sequence):
+# The sequence variable has to be a sequence type object to work
+    def translate_rna_to_aminoacids(self, sequence):
+        sequence.sequence = sequence.sequence.upper()
+        sequence.sequence = re.sub("T", "U", sequence.sequence)
         aminoacids_sequence = ""
         i = 1
         codon = ""
-        for nucleotide in sequence.sequence:
+        for nucleotide in sequence.sequence.upper():
             if i == 1:
                 codon = nucleotide
             else:

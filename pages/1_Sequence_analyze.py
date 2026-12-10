@@ -9,7 +9,7 @@ with st.form(key="my_form"):
     input_string = st.text_area("Input the sequence you want to analyze in fasta format", )
     submit_btn = st.form_submit_button("Submit")
 
-    fasta_pattern = "^>[a-zA-Z]+\n[ATCGatcg]+$"
+    fasta_pattern = "^>[a-zA-Z0-9_.-]+\n[ATCGatcgUu]+$"
 
     sequence_name = ""
     sequence_string = ""
