@@ -9,7 +9,7 @@ with st.form(key="my_form"):
     input_string = st.text_area("Input the sequence you want to analyze in fasta format", )
     submit_btn = st.form_submit_button("Submit")
 
-    fasta_pattern = "^>[a-zA-Z]+\n[ATCGatcg]+$"
+    fasta_pattern = "^>[a-zA-Z0-9_.-]+\n[ATCGatcgUu]+$"
 
     sequence_name = ""
     sequence_string = ""
@@ -27,7 +27,7 @@ with st.form(key="my_form"):
             data = dna_sequence.nucleotides_table()
 
             st.header("Nucleotide's information")
-            st.write(data)
+            st.dataframe(data)
             st.subheader("Size of the sequence")
             st.write(str(len(dna_sequence.sequence)))
             st.subheader("Reverse sequence:")

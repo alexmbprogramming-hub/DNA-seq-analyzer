@@ -3,9 +3,6 @@ import pandas as pd
 
 class Sequence:
     """This is the class that will storage the raw sequence"""
-    
-    name = "" # This variable will storage the name of the sequence
-    sequence = "" # The raw sequence
 
     # The constructor of the sequence:
     def __init__(self, name, sequence):
@@ -15,9 +12,9 @@ class Sequence:
             raise ValueError("DNA sequence just will accept ATCG")
         self.sequence = sequence
 
-        # The constructor will accept as name strings containing only alphanumeric characters or underscore _ character
-        if not re.fullmatch(r"^[\w]+", name):
-            raise ValueError("The sequence name can contain just alphanumerics characters or '_'")
+        # The constructor will accept as name strings containing only alphanumeric characters or underscore _ character, dot . or -
+        if not re.fullmatch(r"^[a-zA-Z0-9_.-]+", name):
+            raise ValueError("The sequence name can contain just alphanumerics characters or '_' or dot . or -")
         self.name = name
 
     # Read the quantities of each nucleotide
